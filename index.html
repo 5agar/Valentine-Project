@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        /* CSS from stayl.css */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe5e5;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .container {
+            display: none; /* Hide all containers by default */
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+            gap: 20px;
+            max-width: 500px;
+            margin: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        /* Show the active container */
+        .container.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tenor-gif-embed {
+            max-width: 200px;
+            pointer-events: none; /* Ensures the GIF doesn't block clicks */
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 25px;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: #111;
+            background-color: #fff;
+            padding: 10px 25px;
+            border-radius: 8px;
+            box-shadow: 0.5rem 1rem 3rem rgba(0,0,0,0.1);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        #move-random {
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen-start" class="container active">
+        <div class="tenor-gif-embed" data-postid="27289373" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+            <a href="https://tenor.com/view/shy-kawaii-neko-cat-cute-gif-27289373">Shy Kawaii Sticker</a>
+        </div>
+        <h1>Will you be my Valentine? ❤️</h1>
+        <p>I promise it'll be fun!</p>
+        <div class="btn-group">
+            <button class="btn" onclick="showScreen('screen-yes')">YES</button>
+            <button class="btn" onclick="showScreen('screen-no1')">NO</button>
+        </div>
+    </div>
+
+    <div id="screen-no1" class="container">
+        <div class="tenor-gif-embed" data-postid="18750346" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+            <a href="https://tenor.com/view/cute-sticker-animal-shaking-my-head-mmm-gif-18750346">Cute Sticker</a>
+        </div>
+        <h1>Soch le ache se!</h1>
+        <p>Are you sure?</p>
+        <div class="btn-group">
+            <button class="btn" onclick="showScreen('screen-yes')">YES</button>
+            <button class="btn" onclick="showScreen('screen-no2')">NO</button>
+        </div>
+    </div>
+
+    <div id="screen-no2" class="container">
+        <div class="tenor-gif-embed" data-postid="22885016" data-share-method="host" data-aspect-ratio="1.04918" data-width="100%">
+            <a href="https://tenor.com/view/manja-gif-22885016">Manja Sticker</a>
+        </div>
+        <h1>Ek aur baar Soch le!</h1>
+        <p>Please? Just one chance!</p>
+        <div class="btn-group">
+            <button class="btn" onclick="showScreen('screen-yes')">YES</button>
+            <button class="btn" id="move-random">NO</button>
+        </div>
+    </div>
+
+    <div id="screen-yes" class="container">
+        <div class="tenor-gif-embed" data-postid="20613737" data-share-method="host" data-aspect-ratio="1.14695" data-width="100%">
+            <a href="https://tenor.com/view/dee-hug-gif-20613737">Dee Hug GIF</a>
+        </div>
+        <h1>HEHEHEHEHE, I KNEW IT!</h1>
+        <p>See you on Valentine's Day! ❤️</p>
+    </div>
+
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('.container').forEach(div => {
+                div.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        const moveRandom = document.querySelector("#move-random");
+
+        function moveRandomEL(elm) {
+            elm.style.position = "absolute";
+            elm.style.top = Math.floor(Math.random() * 80 + 10) + "%";
+            elm.style.left = Math.floor(Math.random() * 80 + 10) + "%";
+        }
+
+        moveRandom.addEventListener("mouseenter", function (e) {
+            moveRandomEL(e.target);
+        });
+
+        moveRandom.addEventListener("click", function (e) {
+            moveRandomEL(e.target);
+        });
+    </script>
+</body>
+</html>
